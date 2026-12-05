@@ -1,0 +1,6 @@
+{
+  "name": "Esports Arena",
+  "description": "Free Fire and BGMI esports tournament app with upcoming custom rooms, slot tracking, match lobbies, and wallet management.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

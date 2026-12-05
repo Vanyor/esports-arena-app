@@ -1,0 +1,19 @@
+<resources>
+    <string name="app_name">Esports Arena</string>
+    <string name="tab_free_fire">Free Fire</string>
+    <string name="tab_bgmi">BGMI</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_my_matches">My Matches</string>
+    <string name="nav_wallet">Wallet</string>
+    <string name="action_join_now">Join Now</string>
+    <string name="action_joined">Joined</string>
+    <string name="action_add_cash">Add Cash</string>
+    <string name="action_withdraw">Withdraw</string>
+    <string name="notification_channel_id_rooms" translatable="false">esports_arena_room_alerts</string>
+    <string name="notification_channel_name_rooms">Custom Room Alerts</string>
+    <string name="upi_merchant_vpa" translatable="false">esportsarena@icici</string>
+    <string name="upi_merchant_name">Esports Arena</string>
+    <string name="no_tournaments_available">No Tournaments Available</string>
+    <string name="support_email" translatable="false">support@esportsarena.app</string>
+    <string name="settings_section_title">Settings</string>
+</resources>

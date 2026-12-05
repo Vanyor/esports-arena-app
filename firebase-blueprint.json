@@ -1,0 +1,505 @@
+{
+  "entities": {
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized tournament administrator profile granting role-based access to matches, payouts, and notifications.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the administrator."
+        },
+        "email": {
+          "type": "string",
+          "description": "Verified administrator email address."
+        },
+        "name": {
+          "type": "string",
+          "description": "Optional display name of the administrator."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["super_admin", "moderator"],
+          "description": "Administrator privilege level."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when admin access was granted (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last update (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "uid",
+        "email",
+        "role",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Player profile, game IDs, and wallet balances stored per authenticated user.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the user."
+        },
+        "name": {
+          "type": "string",
+          "description": "Player display name."
+        },
+        "email": {
+          "type": "string",
+          "description": "Authenticated user email."
+        },
+        "ffUid": {
+          "type": "string",
+          "description": "Free Fire player UID."
+        },
+        "bgmiId": {
+          "type": "string",
+          "description": "BGMI Character ID."
+        },
+        "depositedBalance": {
+          "type": "integer",
+          "description": "Deposited balance in INR."
+        },
+        "winningBalance": {
+          "type": "integer",
+          "description": "Withdrawable winnings balance in INR."
+        },
+        "walletBalance": {
+          "type": "integer",
+          "description": "Total wallet balance in INR (synced with Admin app edits)."
+        },
+        "profileCompleted": {
+          "type": "boolean",
+          "description": "Whether initial profile setup is complete."
+        },
+        "fcmToken": {
+          "type": "string",
+          "description": "Firebase Cloud Messaging device registration token."
+        },
+        "isBlocked": {
+          "type": "boolean",
+          "description": "Whether this player account has been blocked by an administrator."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when user profile was created (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when user profile was last updated (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "uid",
+        "name",
+        "email",
+        "ffUid",
+        "bgmiId",
+        "depositedBalance",
+        "winningBalance",
+        "profileCompleted",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "TournamentMatch": {
+      "title": "TournamentMatch",
+      "description": "Upcoming, live, or completed custom tournament match for Free Fire or BGMI.",
+      "type": "object",
+      "properties": {
+        "gameType": {
+          "type": "string",
+          "enum": ["Free Fire", "BGMI"],
+          "description": "Game title."
+        },
+        "title": {
+          "type": "string",
+          "description": "Custom room match title."
+        },
+        "map": {
+          "type": "string",
+          "description": "Arena map name."
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["Solo", "Duo", "Squad"],
+          "description": "Team mode."
+        },
+        "perspective": {
+          "type": "string",
+          "description": "Perspective or format tag (TPP, FPP, Classic, Clash Squad)."
+        },
+        "dateTime": {
+          "type": "string",
+          "description": "Formatted date and time label."
+        },
+        "entryFee": {
+          "type": "integer",
+          "description": "Entry fee in INR (0 for Free)."
+        },
+        "prizePool": {
+          "type": "integer",
+          "description": "Total prize pool in INR."
+        },
+        "perKill": {
+          "type": "integer",
+          "description": "Reward per elimination in INR."
+        },
+        "totalSlots": {
+          "type": "integer",
+          "description": "Maximum player/team slots."
+        },
+        "filledSlots": {
+          "type": "integer",
+          "description": "Current number of joined slots."
+        },
+        "roomId": {
+          "type": "string",
+          "description": "Custom room ID."
+        },
+        "roomPassword": {
+          "type": "string",
+          "description": "Custom room password."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["upcoming", "live", "completed"],
+          "description": "Match lifecycle status."
+        },
+        "sortOrder": {
+          "type": "integer",
+          "description": "Display ordering index."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of creation (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last update (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "gameType",
+        "title",
+        "map",
+        "mode",
+        "perspective",
+        "dateTime",
+        "entryFee",
+        "prizePool",
+        "perKill",
+        "totalSlots",
+        "filledSlots",
+        "roomId",
+        "roomPassword",
+        "status",
+        "sortOrder",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "JoinedMatch": {
+      "title": "JoinedMatch",
+      "description": "Tracks a user's registration, IGN, and assigned slot for a tournament match.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "UID of the joined player."
+        },
+        "matchId": {
+          "type": "string",
+          "description": "Document ID of the joined match."
+        },
+        "gameType": {
+          "type": "string",
+          "enum": ["Free Fire", "BGMI"]
+        },
+        "matchTitle": {
+          "type": "string"
+        },
+        "ign": {
+          "type": "string",
+          "description": "Player's In-Game Name for this match."
+        },
+        "slotNumber": {
+          "type": "integer",
+          "description": "Assigned custom room slot number."
+        },
+        "entryFeePaid": {
+          "type": "integer",
+          "description": "Entry fee deducted in INR."
+        },
+        "joinedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when user joined (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "matchId",
+        "gameType",
+        "matchTitle",
+        "ign",
+        "slotNumber",
+        "entryFeePaid",
+        "joinedAt"
+      ]
+    },
+    "WalletTransaction": {
+      "title": "WalletTransaction",
+      "description": "Immutable wallet credit/debit ledger record scoped under the user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string",
+          "enum": ["deposit", "withdrawal", "match_entry", "match_refund", "bonus"],
+          "description": "Categorized wallet transaction type."
+        },
+        "title": {
+          "type": "string"
+        },
+        "subtitle": {
+          "type": "string"
+        },
+        "referenceId": {
+          "type": "string",
+          "description": "Optional UPI or gateway transaction reference ID."
+        },
+        "amountInr": {
+          "type": "integer"
+        },
+        "credit": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "type",
+        "title",
+        "subtitle",
+        "amountInr",
+        "credit",
+        "createdAt"
+      ]
+    },
+    "WithdrawalRequest": {
+      "title": "WithdrawalRequest",
+      "description": "Player wallet withdrawal request queued for Admin UPI payout processing.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "UID of the requesting player."
+        },
+        "userName": {
+          "type": "string",
+          "description": "Optional display name of the requesting player."
+        },
+        "upiId": {
+          "type": "string",
+          "description": "Destination UPI ID (e.g. username@paytm)."
+        },
+        "amount": {
+          "type": "integer",
+          "description": "Requested withdrawal amount in INR (minimum 50)."
+        },
+        "amountInr": {
+          "type": "integer",
+          "description": "Legacy alias for withdrawal amount in INR."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "approved", "completed", "paid", "rejected"],
+          "description": "Admin payout processing status."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when request was submitted."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when request was last updated."
+        }
+      },
+      "required": [
+        "userId",
+        "amount",
+        "upiId",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "NotificationRequest": {
+      "title": "NotificationRequest",
+      "description": "Push notification dispatch queue item targeting match_{matchId} FCM topics.",
+      "type": "object",
+      "properties": {
+        "matchId": {
+          "type": "string",
+          "description": "Target tournament match ID."
+        },
+        "topic": {
+          "type": "string",
+          "description": "FCM topic name (e.g. match_{matchId})."
+        },
+        "title": {
+          "type": "string",
+          "description": "Push notification headline."
+        },
+        "body": {
+          "type": "string",
+          "description": "Push notification body text."
+        },
+        "createdBy": {
+          "type": "string",
+          "description": "Admin UID that queued this notification."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "sent", "failed"],
+          "description": "Delivery queue state."
+        },
+        "sentCount": {
+          "type": "integer",
+          "description": "Optional count of delivered notifications."
+        },
+        "errorMessage": {
+          "type": "string",
+          "description": "Optional delivery failure detail."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when queued."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last status change."
+        }
+      },
+      "required": [
+        "matchId",
+        "topic",
+        "title",
+        "body",
+        "createdBy",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Payment": {
+      "title": "Payment",
+      "description": "Payment verification record tracking transaction ID, authenticated payer UID, amount in INR, QR code URL, and verification status.",
+      "type": "object",
+      "properties": {
+        "transactionId": {
+          "type": "string",
+          "description": "Unique UPI or gateway transaction reference ID."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the authenticated payer."
+        },
+        "amount": {
+          "type": "integer",
+          "description": "Payment amount in INR."
+        },
+        "qrCodeUrl": {
+          "type": "string",
+          "description": "HTTPS, UPI, or Cloud Storage URL of the payment QR code."
+        },
+        "verificationStatus": {
+          "type": "string",
+          "enum": ["pending", "verified", "rejected", "expired"],
+          "description": "Current verification status of the payment."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when payment record was created (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when payment record was last updated (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "transactionId",
+        "userId",
+        "amount",
+        "verificationStatus",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Role-based administrator allowlist."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profile, game UIDs, and wallet balances."
+    },
+    "/users/{userId}/transactions/{transactionId}": {
+      "schema": { "$ref": "#/entities/WalletTransaction" },
+      "description": "User-scoped wallet transaction ledger."
+    },
+    "/withdrawal_requests/{requestId}": {
+      "schema": { "$ref": "#/entities/WithdrawalRequest" },
+      "description": "User withdrawal requests queued for admin UPI payout."
+    },
+    "/matches/{matchId}": {
+      "schema": { "$ref": "#/entities/TournamentMatch" },
+      "description": "Custom tournament matches for Free Fire and BGMI."
+    },
+    "/matches/{matchId}/joined_matches/{participantId}": {
+      "schema": { "$ref": "#/entities/JoinedMatch" },
+      "description": "Per-match participant subcollection tracking joined players and slots."
+    },
+    "/joined_matches/{joinId}": {
+      "schema": { "$ref": "#/entities/JoinedMatch" },
+      "description": "Tracks user match registrations with deterministic ID {matchId}_{userId}."
+    },
+    "/notification_requests/{requestId}": {
+      "schema": { "$ref": "#/entities/NotificationRequest" },
+      "description": "Admin-queued push notification requests for custom room alerts."
+    },
+    "/payments/{paymentId}": {
+      "schema": { "$ref": "#/entities/Payment" },
+      "description": "Authenticated payment records with transaction ID, user ID, amount, QR code URL, and verification status."
+    }
+  }
+}
